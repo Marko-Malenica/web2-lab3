@@ -248,12 +248,14 @@ function addPoint() {
 
 //crta kvadrat sa sjenom za 3d efekt, koristi se za cigle, loptu i palicu
 function drawBlock(block, color) {
-  //sjena: sivi pravokutnik pomaknut 3 px dolje desno
-  ctx.fillStyle = "grey";
-  ctx.fillRect(block.x + 3, block.y + 3, block.width, block.height);
+  ctx.shadowBlur = 8;
+  ctx.shadowColor = "grey";
 
   ctx.fillStyle = color;
   ctx.fillRect(block.x, block.y, block.width, block.height);
+
+  //gasi sjenu da se ne crta na tekstu
+  ctx.shadowBlur = 0;
 }
 
 //pise tekst, align za x os, baseline za alignanje na y osi
